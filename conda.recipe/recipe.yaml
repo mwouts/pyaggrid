@@ -1,0 +1,41 @@
+context:
+  version: ${{ env.get("PYAGGRID_VERSION") }}
+
+package:
+  name: pyaggrid
+  version: ${{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: python
+  script: pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.9
+    - hatchling
+    - pip
+  run:
+    - python >=3.9
+
+tests:
+  - python:
+      imports:
+        - pyaggrid
+  - script:
+      - pip check
+      - python -c "import pyaggrid; assert isinstance(pyaggrid.__version__, str)"
+    requirements:
+      run:
+        - pip
+
+about:
+  homepage: https://github.com/mwouts/pyaggrid
+  repository: https://github.com/mwouts/pyaggrid
+  summary: A Python wrapper for AG Grid
+  license: Apache-2.0
+  license_file: LICENSE
+  description: A Python wrapper for AG Grid
