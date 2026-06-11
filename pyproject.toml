@@ -12,7 +12,7 @@ license = { file = "LICENSE" }
 keywords = []
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
-  "License :: OSI Approved :: Apache Software License",
+  "License :: OSI Approved :: MIT License",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
   "Programming Language :: Python",
@@ -27,7 +27,11 @@ classifiers = [
 ]
 version = "0.0.0"
 requires-python = ">= 3.9"
-dependencies = []
+dependencies = [
+    "itables>=2.8",
+    "pandas",
+    "ipython",
+]
 
 [project.optional-dependencies]
 test = [
@@ -35,6 +39,7 @@ test = [
     "pytest-cov>=5",
 ]
 dev = [
+    "pandas-stubs",
     "pre-commit>=4.0",
     "pyright>=1",
     "pytest>=8",
@@ -71,6 +76,10 @@ strict = [
 [tool.pixi.workspace]
 channels = ["conda-forge"]
 platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[tool.pixi.dependencies]
+jupyterlab = ">=4"
+jupytext = ">=1"
 
 [tool.pixi.pypi-dependencies]
 pyaggrid = {path = ".", extras = ["dev"], editable = true}

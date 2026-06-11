@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pixi lock *)",
+      "Bash(pixi install *)"
+    ]
+  }
+}
