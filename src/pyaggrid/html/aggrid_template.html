@@ -18,22 +18,49 @@
                 Object.fromEntries(row.map((v, i) => ['c' + i, fix(v)])));
         }
 
-        // Auto-size columns to their content by default
-        if (gridOptions.autoSizeStrategy === undefined) {
-            gridOptions.autoSizeStrategy = { type: 'fitCellContents' };
-        }
-
-        // Shrink the container to the actual table width (capped at parent width)
-        // Skip for domLayout:'normal' where the user controls the container size.
+        // Resize and layout the grid after data is rendered.
+        // Skip for domLayout:'normal' where the user controls container size.
         if (gridOptions.domLayout !== 'normal') {
             const userCallback = gridOptions.onFirstDataRendered;
             gridOptions.onFirstDataRendered = (params) => {
                 if (userCallback) userCallback(params);
+
+                // autoSizeAllColumns() runs synchronously here, so column widths
+                // are final before we measure them below.
+                if (gridOptions.autoSizeStrategy === undefined) {
+                    params.api.autoSizeAllColumns();
+                }
+
                 const cols = params.api.getColumns();
-                if (cols && cols.length > 0) {
-                    const totalWidth = cols.reduce((sum, col) => sum + col.getActualWidth(), 0);
-                    const parentWidth = div.parentElement ? div.parentElement.offsetWidth : Infinity;
-                    div.style.width = Math.min(totalWidth + 2, parentWidth) + 'px';
+                if (!cols || cols.length === 0) return;
+
+                const totalColWidth = cols.reduce((sum, col) => sum + col.getActualWidth(), 0);
+                const parentWidth = div.parentElement ? div.parentElement.offsetWidth : Infinity;
+
+                // Shrink the div to column width first; this forces the browser to reflow
+                // so that pagingPanel.scrollWidth reflects the pagination bar's natural
+                // minimum width rather than its stretched 100%-parent width.
+                div.style.width = Math.min(totalColWidth + 2, parentWidth) + 'px';
+                const pagingPanel = div.querySelector('.ag-paging-panel');
+                const paginationMinWidth = pagingPanel ? pagingPanel.scrollWidth : 0;
+                const contentWidth = Math.max(totalColWidth, paginationMinWidth);
+                div.style.width = Math.min(contentWidth + 2, parentWidth) + 'px';
+                // Outer div stays left-aligned (no margin: auto).
+
+                // Centre the header row and data rows within the div when the
+                // pagination bar is wider than the column area.
+                if (paginationWidth > totalColWidth) {
+                    const colOffset = Math.floor((contentWidth - totalColWidth) / 2);
+                    const headerRow = div.querySelector('.ag-header-row');
+                    const colContainer = div.querySelector('.ag-center-cols-container');
+                    if (headerRow) headerRow.style.left = colOffset + 'px';
+                    if (colContainer) colContainer.style.marginLeft = colOffset + 'px';
+                }
+
+                // Hide the horizontal scroll track (eliminates blank space below rows)
+                // when there is no horizontal overflow.
+                if (totalColWidth + 2 <= contentWidth + 2) {
+                    params.api.setGridOption('suppressHorizontalScroll', true);
                 }
             };
         }
