@@ -1135,7 +1135,7 @@ packages:
   size: 388453
   timestamp: 1764777142545
 - pypi: .
-  name: pyaggrid
+  name: pydatatables
   requires_dist:
   - pytest>=8 ; extra == 'test'
   - pytest-cov>=5 ; extra == 'test'

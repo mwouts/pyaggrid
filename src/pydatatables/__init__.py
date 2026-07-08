@@ -1,6 +1,6 @@
 from importlib.metadata import version
 
-__version__ = version("pyaggrid")
+__version__ = version("pydatatables")
 
 __all__ = [
     "__version__",

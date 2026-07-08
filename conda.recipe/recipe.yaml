@@ -1,8 +1,8 @@
 context:
-  version: ${{ env.get("PYAGGRID_VERSION") }}
+  version: ${{ env.get("PYDATATABLES_VERSION") }}
 
 package:
-  name: pyaggrid
+  name: pydatatables
   version: ${{ version }}
 
 source:
@@ -24,18 +24,18 @@ requirements:
 tests:
   - python:
       imports:
-        - pyaggrid
+        - pydatatables
   - script:
       - pip check
-      - python -c "import pyaggrid; assert isinstance(pyaggrid.__version__, str)"
+      - python -c "import pydatatables; assert isinstance(pydatatables.__version__, str)"
     requirements:
       run:
         - pip
 
 about:
-  homepage: https://github.com/mwouts/pyaggrid
-  repository: https://github.com/mwouts/pyaggrid
-  summary: A Python wrapper for AG Grid
+  homepage: https://github.com/mwouts/pydatatables
+  repository: https://github.com/mwouts/pydatatables
+  summary: A Python wrapper for DataTables
   license: Apache-2.0
   license_file: LICENSE
-  description: A Python wrapper for AG Grid
+  description: A Python wrapper for DataTables

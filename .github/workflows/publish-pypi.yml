@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/pyaggrid
+      url: https://pypi.org/p/pydatatables
     permissions:
       id-token: write
     steps:
@@ -28,11 +28,11 @@ jobs:
         run: |
           python3 -m venv .wheel-check
           .wheel-check/bin/pip install --upgrade pip
-          .wheel-check/bin/pip install dist/pyaggrid-*.whl
+          .wheel-check/bin/pip install dist/pydatatables-*.whl
           .wheel-check/bin/python - <<'PY'
-          import pyaggrid
+          import pydatatables
 
-          assert isinstance(pyaggrid.__version__, str)
+          assert isinstance(pydatatables.__version__, str)
           PY
       - name: Publish
         uses: pypa/gh-action-pypi-publish@release/v1

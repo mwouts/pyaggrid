@@ -1,4 +1,4 @@
-PyAgGrid
-========
+PyDataTables
+============
 
-A Python wrapper for AG Grid
+A Python wrapper for DataTables

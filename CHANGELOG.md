@@ -1,8 +1,8 @@
-PyAgGrid Changelog
-==================
+PyDataTables Changelog
+======================
 
-0.0.0 (2026-06-09)
+0.0.0 (2026-07-08)
 ------------------
 
 **Added**
-- Created an empty PyAgGrid package
+- Created an empty PyDataTables package

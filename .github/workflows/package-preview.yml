@@ -32,11 +32,11 @@ jobs:
         run: |
           python3 -m venv .wheel-check
           .wheel-check/bin/pip install --upgrade pip
-          .wheel-check/bin/pip install dist/pyaggrid-*.whl
+          .wheel-check/bin/pip install dist/pydatatables-*.whl
           .wheel-check/bin/python - <<'PY'
-          import pyaggrid
+          import pydatatables
 
-          assert isinstance(pyaggrid.__version__, str)
+          assert isinstance(pydatatables.__version__, str)
           PY
 
       - name: Read package version
@@ -50,19 +50,19 @@ jobs:
       - name: Build conda package
         uses: prefix-dev/rattler-build-action@v0.2.37
         env:
-          PYAGGRID_VERSION: ${{ steps.project_version.outputs.version }}
+          PYDATATABLES_VERSION: ${{ steps.project_version.outputs.version }}
         with:
           recipe-path: conda.recipe/recipe.yaml
           build-args: --output-dir conda-dist
           upload-artifact: false
-          artifact-name: pyaggrid-${{ steps.project_version.outputs.version }}-conda-package
+          artifact-name: pydatatables-${{ steps.project_version.outputs.version }}-conda-package
 
       - name: Collect package metadata
         id: package_info
         shell: bash
         run: |
-          wheel_path=$(find dist -maxdepth 1 -name 'pyaggrid-*.whl' -print -quit)
-          conda_path=$(find conda-dist -name 'pyaggrid-*.conda' -print -quit)
+          wheel_path=$(find dist -maxdepth 1 -name 'pydatatables-*.whl' -print -quit)
+          conda_path=$(find conda-dist -name 'pydatatables-*.conda' -print -quit)
 
           wheel_filename=$(basename "$wheel_path")
           conda_filename=$(basename "$conda_path")
@@ -77,13 +77,13 @@ jobs:
       - name: Upload wheel
         uses: actions/upload-artifact@v7
         with:
-          name: pyaggrid-${{ steps.project_version.outputs.version }}-wheel
+          name: pydatatables-${{ steps.project_version.outputs.version }}-wheel
           path: ${{ steps.package_info.outputs.wheel_path }}
 
       - name: Upload conda package
         uses: actions/upload-artifact@v7
         with:
-          name: pyaggrid-${{ steps.project_version.outputs.version }}-conda-package
+          name: pydatatables-${{ steps.project_version.outputs.version }}-conda-package
           path: ${{ steps.package_info.outputs.conda_path }}
 
       # Comment on PR with artifact link
@@ -91,15 +91,15 @@ jobs:
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/github-script@v9
         env:
-          WHEEL_ARTIFACT_NAME: pyaggrid-${{ steps.project_version.outputs.version }}-wheel
-          CONDA_ARTIFACT_NAME: pyaggrid-${{ steps.project_version.outputs.version }}-conda-package
+          WHEEL_ARTIFACT_NAME: pydatatables-${{ steps.project_version.outputs.version }}-wheel
+          CONDA_ARTIFACT_NAME: pydatatables-${{ steps.project_version.outputs.version }}-conda-package
           WHEEL_FILENAME: ${{ steps.package_info.outputs.wheel_filename }}
           CONDA_FILENAME: ${{ steps.package_info.outputs.conda_filename }}
         with:
           script: |
             const pr_number = context.payload.pull_request.number;
             const run_id = context.runId;
-            const marker = '<!-- pyaggrid-artifact-link -->';
+            const marker = '<!-- pydatatables-artifact-link -->';
             const wheelArtifactName = process.env.WHEEL_ARTIFACT_NAME;
             const condaArtifactName = process.env.CONDA_ARTIFACT_NAME;
             const wheelFilename = process.env.WHEEL_FILENAME;

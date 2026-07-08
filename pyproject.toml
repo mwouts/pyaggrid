@@ -3,10 +3,10 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pyaggrid"
+name = "pydatatables"
 authors = [{name = "Marc Wouts", email = "marc.wouts@gmail.com"}]
 maintainers = [{name = "Marc Wouts", email = "marc.wouts@gmail.com"}]
-description = "A Python wrapper for AG Grid"
+description = "A Python wrapper for DataTables"
 readme = "README.md"
 license = { file = "LICENSE" }
 keywords = []
@@ -42,30 +42,30 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/mwouts/pyaggrid"
-Repository = "https://github.com/mwouts/pyaggrid.git"
-Issues = "https://github.com/mwouts/pyaggrid/issues"
+Homepage = "https://github.com/mwouts/pydatatables"
+Repository = "https://github.com/mwouts/pydatatables.git"
+Issues = "https://github.com/mwouts/pydatatables/issues"
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src/pyaggrid"]
+only-include = ["src/pydatatables"]
 artifacts = [
-    "src/pyaggrid/py.typed",
+    "src/pydatatables/py.typed",
     ]
 
 [tool.hatch.build]
 dev-mode-dirs = ["src"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pyaggrid"]
+packages = ["src/pydatatables"]
 artifacts = [
-    "src/pyaggrid/py.typed",
+    "src/pydatatables/py.typed",
     ]
 
 [tool.pyright]
 typeCheckingMode = "standard"
 strict = [
     "docs",
-    "src/pyaggrid/",
+    "src/pydatatables/",
     ]
 
 [tool.pixi.workspace]
@@ -73,7 +73,7 @@ channels = ["conda-forge"]
 platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 
 [tool.pixi.pypi-dependencies]
-pyaggrid = {path = ".", extras = ["dev"], editable = true}
+pydatatables = {path = ".", extras = ["dev"], editable = true}
 
 [tool.pixi.feature.build.pypi-dependencies]
 build = "*"
